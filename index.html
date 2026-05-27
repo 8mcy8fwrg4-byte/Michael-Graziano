@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marathon Training Plan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Setup Screen -->
+  <div id="setup-screen" class="screen active">
+    <div class="setup-wrap">
+      <div class="setup-hero">🏃</div>
+      <h1>Marathon Training Plan</h1>
+      <p class="setup-sub">4 days running · 3 days strength · built around your race</p>
+
+      <form id="setup-form" novalidate>
+        <div class="field-group">
+          <label for="race-date">Race Date</label>
+          <input type="date" id="race-date" required>
+          <span class="field-hint">We recommend at least 12 weeks of training</span>
+        </div>
+
+        <div class="field-group">
+          <label>Experience Level</label>
+          <div class="level-grid">
+            <label class="level-option">
+              <input type="radio" name="level" value="beginner" checked>
+              <div class="level-body">
+                <strong>Beginner</strong>
+                <span>Running under 20 mi/week · first or second marathon</span>
+              </div>
+            </label>
+            <label class="level-option">
+              <input type="radio" name="level" value="intermediate">
+              <div class="level-body">
+                <strong>Intermediate</strong>
+                <span>Comfortable at 25–35 mi/week · completed a marathon</span>
+              </div>
+            </label>
+            <label class="level-option">
+              <input type="radio" name="level" value="advanced">
+              <div class="level-body">
+                <strong>Advanced</strong>
+                <span>Running 40+ mi/week · chasing a personal best</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error" hidden></p>
+        <button type="submit" class="btn-generate">Generate My Plan →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Plan Screen -->
+  <div id="plan-screen" class="screen">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-title">
+          <span class="top-logo">🏃</span>
+          <div>
+            <h1>Marathon Training</h1>
+            <p id="plan-subtitle" class="plan-subtitle"></p>
+          </div>
+        </div>
+        <div class="top-stats">
+          <div class="top-stat">
+            <strong id="stat-weeks">—</strong>
+            <span>Weeks</span>
+          </div>
+          <div class="top-stat">
+            <strong id="stat-miles">—</strong>
+            <span>Est. Miles</span>
+          </div>
+          <div class="top-stat top-stat--race">
+            <strong id="stat-countdown">—</strong>
+            <span>Days to Race</span>
+          </div>
+        </div>
+        <button id="btn-edit" class="btn-edit">Edit Plan</button>
+      </div>
+    </header>
+
+    <div class="legend-bar">
+      <div class="legend-inner">
+        <span class="chip chip--intervals">Intervals</span>
+        <span class="chip chip--tempo">Tempo</span>
+        <span class="chip chip--long">Long Run</span>
+        <span class="chip chip--easy">Easy / Recovery</span>
+        <span class="chip chip--lower">Lower Body</span>
+        <span class="chip chip--upper">Upper Body</span>
+        <span class="chip chip--core">Core</span>
+        <span class="chip chip--rest">Rest</span>
+      </div>
+    </div>
+
+    <div id="plan-body" class="plan-body">
+      <!-- Week cards rendered here -->
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
